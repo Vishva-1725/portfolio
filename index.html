@@ -1,556 +1,899 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
-    <title>Vishva | Frontend Developer Portfolio</title>
-    <meta name="title" content="Vishva | Frontend Developer Portfolio">
-    <meta name="description" content="Building interactive, responsive web applications with React, JavaScript, and modern CSS. Passionate about creating user-friendly experiences.">
-    <meta name="keywords" content="Vishva, Frontend Developer, Backend Developer, React Developer, Bangalore Web Developer, Portfolio, JavaScript, HTML, CSS, Python, MySql">
-    <meta name="author" content="Vishva">
-    <meta name="robots" content="noamp">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishva S | Python Developer &amp; Automation</title>
+    <meta name="description" content="Vishva S builds smarter solutions with code: Python, FastAPI, REST APIs, web development and workflow automation. Based in Bengaluru.">
+    <meta name="keywords" content="Vishva S, Python Developer, FastAPI, Backend Developer, MySQL, REST API, Bengaluru, Portfolio, TYASuite">
+    <meta name="author" content="Vishva S">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0284c7">
+    <meta name="format-detection" content="telephone=no, date=no, address=no">
 
     <link rel="canonical" href="https://vishva-1725.github.io/portfolio/">
-    <link rel="preload" href="style.css" as="style">
-    <link rel="preload" href="script.js" as="script">   
     <link rel="icon" href="img/background.webp">
 
-    <!-- OG: Type -->
-     <meta property="og:type" content="website">
-     <meta property="og:url" content="https://vishva-1725.github.io/portfolio/">
-     <meta property="og:title" content="Vishva | Frontend Developer Portfolio">
-     <meta property="og:description" content="Explore my projects including React replicas, interactive games, and modern UI components.">
-     <meta property="og:image" content="https://raw.githubusercontent.com/Vishva-1725/portfolio/refs/heads/main/img/OG%20image.avif">
-    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://vishva-1725.github.io/portfolio/">
+    <meta property="og:title" content="Vishva S | Python Backend Developer">
+    <meta property="og:description" content="Python, FastAPI and MySQL developer in Bengaluru. Projects, experience and contact.">
+    <meta property="og:image" content="https://raw.githubusercontent.com/Vishva-1725/portfolio/refs/heads/main/img/OG%20image.webp">
+
     <!-- Twitter -->
-      <meta property="twitter:card" content="summary_large_image">
-      <meta property="twitter:url" content="https://vishva-1725.github.io/portfolio/">
-      <meta property="twitter:title" content="Vishva | Frontend Developer Portfolio">
-      <meta property="twitter:description" content="Explore my projects including React replicas, interactive games, and modern UI components.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Vishva S | Python Backend Developer">
+    <meta name="twitter:description" content="Python, FastAPI and MySQL developer in Bengaluru. Projects, experience and contact.">
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/Vishva-1725/portfolio/refs/heads/main/img/OG%20image.webp">
 
-    <!-- Explicitly tell search engines this is HTML5 -->
-      <meta name="generator" content="HTML5">
-      <meta name="format-detection" content="telephone=no">
+    <!-- Apply saved theme before paint to avoid a flash -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('theme');
+                if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+            document.documentElement.classList.add('js');
+        })();
+    </script>
 
-    <!-- Prevent mobile browsers from auto-formatting -->
-      <meta name="format-detection" content="date=no">
-      <meta name="format-detection" content="address=no">
-
-    <!-- Mobile web app capabilities -->
-      <meta name="mobile-web-app-capable" content="yes">
-      <meta name="apple-mobile-web-app-capable" content="yes">
-
-    <!-- Font Awesome Icons -->
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Canonical URL for regular HTML -->
-      <link rel="canonical" href="https://vishva-1725.github.io/portfolio/" />
-
-    <!-- Add this to explicitly tell Google it's NOT AMP -->
-      <meta name="amp-same-origin" content="true">
-    
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400&display=swap" rel="stylesheet">
-    
-    <!-- Link to CSS File -->
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Loading Screen -->
-    <div class="page-transition">
-        <div class="loader"></div>
-        <div class="loading-text">Initializing Portfolio...</div>
-        <div class="code-line">> Welcome, To My World.</div>
-        <div class="code-line">> Loading components...</div>
-        <div class="code-line">> Status: <span class="status">OK</span></div>
-    </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container">
-            <a href="#home" class="logo">Vishva</a>
-            <div class="nav-links">
-                <a href="#home">Home</a>
-                <a href="#projects">Projects</a>
-                <a href="#skills">Skills</a>
-                <a href="#about">About</a>
-                <a href="#contact">Contact</a>
-                <a href="https://drive.google.com/file/d/1uiv1_ZsaWO8Y7T9xMwu9J1vYFoMjjfJI/view?usp=sharing" class="btn-resume" target="_blank">
-                    <i class="fas fa-download"></i> Resume
+    <!-- ========== Header ========== -->
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <a href="#home" class="logo" aria-label="Vishva S, home">
+                <span class="logo-mark">VS</span>
+                <span class="logo-text">Vishva S</span>
+            </a>
+
+            <nav class="nav" id="nav" aria-label="Primary">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#education" class="nav-link">Education</a>
+                <a href="#resume" class="nav-link">Resume</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <a href="Resume/Vishva_Resume.pdf" class="btn btn-primary btn-sm resume-btn" target="_blank" rel="noopener">
+                    Resume <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
                 </a>
-            </div>
-            <button class="menu-toggle">
-                <i class="fas fa-bars"></i>
-            </button>
-        </div>
-    </nav>
-
-    <!-- Hero Section with Animated Background -->
-    <section id="home" class="hero">
-        <!-- Animated Background -->
-        <div class="hero-bg-animation">
-            <div class="gradient-bg"></div>
-            <div class="particles">
-                <div class="particle"></div>
-                <div class="particle"></div>
-                <div class="particle"></div>
-                <div class="particle"></div>
-                <div class="particle"></div>
-            </div>
-            <div class="code-pattern"></div>
-            <div class="glow"></div>
-            <div class="glow"></div>
-        </div>
-        
-        <div class="container">
-            <div class="hero-content">
-                <h4 class="greeting">Hello, I'm</h4>
-                <h1 class="name">Vishva</h1>
-                <h2 class="title">Frontend Developer</h2>
-                <p class="description">
-                    Transitioning from digital marketing to frontend development. 
-                    Building interactive, responsive web applications with React, JavaScript, and modern CSS.
-                    Passionate about creating user-friendly experiences.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn-primary">
-                        <i class="fas fa-code"></i> View Projects
-                    </a>
-                    <a href="#contact" class="btn-secondary">
-                        <i class="fas fa-envelope"></i> Contact Me
-                    </a>
-                </div>
-                <div class="social-icons">
-                    <a href="https://github.com/Vishva-1725" target="_blank" title="GitHub" aria-label="Visit my GitHub profile">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/vishva-s-3b209b291/" target="_blank" title="LinkedIn" aria-label="Visit my LinkedIn profile">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="mailto:vishvasaravanakumar2002@gmail.com" title="Email" aria-label="Send me an email">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                    <a href="https://www.instagram.com/vishva._.1725/" target="_blank" title="Instagram" aria-label="Visit my Instagram">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <div class="image-placeholder">
-                    <i class="fas fa-laptop-code"></i>
-                </div>
+                <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
             </div>
         </div>
-    </section>
+    </header>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">Featured <span>Projects</span></h2>
-            <p class="section-subtitle">Here are some of my recent projects</p>
-            
-            <!-- Project Filter Buttons -->
-            <div class="project-filters">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="react">React</button>
-                <button class="filter-btn" data-filter="javascript">JavaScript</button>
-                <button class="filter-btn" data-filter="api">API Projects</button>
+    <main id="main">
+        <!-- ========== Hero ========== -->
+        <section id="home" class="hero">
+            <div class="hero-bg" aria-hidden="true">
+                <span class="aurora au-1"></span>
+                <span class="aurora au-2"></span>
+                <span class="aurora au-3"></span>
+                <span class="shape sh-ring"></span>
+                <span class="shape sh-ring sh-ring-2"></span>
+                <span class="shape sh-square"></span>
+                <span class="shape sh-pill"></span>
+                <span class="shape sh-blob"></span>
+                <span class="shape sh-tri"></span>
+                <!-- Light theme only -->
+                <div class="lt-blob-wrap">
+                    <span class="lt-blob lb-1"></span>
+                    <span class="lt-blob lb-2"></span>
+                    <span class="lt-blob lb-3"></span>
+                </div>
+                <div class="lt-tiles">
+                    <span class="lt-tile t1"><i class="fab fa-python"></i></span>
+                    <span class="lt-tile t2"><i class="fas fa-database"></i></span>
+                    <span class="lt-tile t3"><i class="fas fa-gears"></i></span>
+                </div>
+                <div class="hero-term">
+                    <span class="ht-bar"><i></i><i></i><i></i> zsh</span>
+                    <span class="ht-line"><b>~/vishva</b> $ <span class="ht-type">python main.py --automate</span></span>
+                </div>
             </div>
 
-            <div class="projects-grid">
-                <!-- Project 1: E-commerce -->
-                <div class="project-card" data-category="javascript api">
-                    <div class="project-image">
-                        <div class="image-placeholder ecommerce">
-                            <i class="fas fa-shopping-cart"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://vishva-1725.github.io/Amazon/" target="_blank" title="Live Demo">
-                                <i class="fas fa-external-link-alt"></i>
-                            </a>
-                            <a href="https://github.com/Vishva-1725/Amazon" target="_blank" title="View Code">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
+            <div class="container hero-inner">
+                <div class="hero-content">
+                    <span class="status-pill intro" style="--i:0">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        Open to Python backend &amp; automation roles
+                    </span>
+
+                    <h1 class="hero-title">
+                        <span class="hero-hi intro" style="--i:1">Hi, I'm Vishva S. <span class="wave" aria-hidden="true">👋</span></span>
+                        <span class="intro" style="--i:2">I build <span class="text-gradient">smarter solutions</span> with code.</span>
+                    </h1>
+
+                    <p class="hero-lead intro" style="--i:3">
+                        I transform ideas into functional applications, connected systems and automated workflows.
+                        With hands-on experience in <strong>Python</strong>, <strong>FastAPI</strong>, <strong>REST APIs</strong>
+                        and web development, I focus on simplifying manual processes, building efficient solutions
+                        and solving real-world challenges through technology.
+                    </p>
+
+                    <div class="hero-cta intro" style="--i:4">
+                        <a href="#projects" class="btn btn-primary magnetic">Explore My Work <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        <a href="Resume/Vishva_Resume.pdf" download="Vishva_S_Resume.pdf" class="btn btn-ghost magnetic">
+                            <i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download Resume
+                        </a>
                     </div>
-                    <div class="project-info">
-                        <h3>Amazon Replica</h3>
-                        <p>Amazon-style e-commerce UI built with React, featuring product listing, category-based filtering, price and rating filters, and cart functionality using FakeStore API.</p>
-                        <div class="project-tech">
-                            <span>HTML</span>
-                            <span>JavaScript</span>
-                            <span>CSS</span>
-                        </div>
-                    </div>
+
+                    <ul class="hero-social intro" style="--i:5" aria-label="Social links">
+                        <li><a href="https://github.com/Vishva-1725" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+                        <li><a href="https://www.linkedin.com/in/vishva-s-3b209b291/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+                        <li><a href="mailto:vishvasaravanakumar2002@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
+                        <li class="hero-location"><i class="fas fa-location-dot" aria-hidden="true"></i> Bengaluru, India</li>
+                    </ul>
                 </div>
 
-                 <!-- Project 2: YouTube Interface Clone -->
-                <div class="project-card" data-category="javascript">
-                    <div class="project-image">
-                        <div class="image-placeholder youtube">
-                            <i class="fab fa-youtube"></i>
+                <div class="hero-visual intro" style="--i:3" aria-hidden="true">
+                    <div class="code-window tilt">
+                        <div class="code-window-bar">
+                            <span></span><span></span><span></span>
+                            <em>solutions.py</em>
                         </div>
-                        <div class="project-links">
-                            <a href="https://vishva-1725.github.io/Youtube/" target="_blank" title="Live Demo">
-                                <i class="fas fa-external-link-alt"></i>
-                            </a>
-                            <a href="https://github.com/Vishva-1725/Youtube" target="_blank" title="View Code">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <h3>YouTube Interface Clone</h3>
-                        <p>A static front-end clone of the YouTube homepage, focusing on recreating the complex layout structure, video grid, and sidebar navigation using modern CSS techniques.</p>
-                        <div class="project-tech">
-                            <span>HTML5</span>
-                            <span>CSS3</span>
-                            <span>Flexbox/Grid</span>
-                            <span>Responsive Layout</span>
-                        </div>
-                    </div>
-                </div>
+<pre><code><span class="tk-k">from</span> fastapi <span class="tk-k">import</span> <span class="tk-v">FastAPI</span>
 
-                <!-- Project 3: Rock Paper Scissors -->
-                <div class="project-card" data-category="javascript">
-                    <div class="project-image">
-                        <div class="image-placeholder game">
-                            <i class="fas fa-gamepad"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://vishva-1725.github.io/Rock-Paper-Scissor/" target="_blank" title="Live Demo">
-                                <i class="fas fa-external-link-alt"></i>
-                            </a>
-                            <a href="https://github.com/Vishva-1725/Rock-Paper-Scissor" target="_blank" title="View Code">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Rock Paper Scissors Game</h3>
-                        <p>Interactive game with computer AI, score tracking, game statistics, and animated UI with multiple difficulty levels.</p>
-                        <div class="project-tech">
-                            <span>JavaScript</span>
-                            <span>HTML5</span>
-                            <span>CSS3</span>
-                        </div>
-                    </div>
-                </div>
+<span class="tk-v">app</span> = <span class="tk-f">FastAPI</span>(<span class="tk-p">title</span>=<span class="tk-s">"Vishva S"</span>)
 
-                <!-- Project 4: To-Do List -->
-                <div class="project-card" data-category="react javascript">
-                    <div class="project-image">
-                        <div class="image-placeholder todo">
-                            <i class="fas fa-tasks"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://vishva-1725.github.io/To-Do-List/" target="_blank" title="Live Demo">
-                                <i class="fas fa-external-link-alt"></i>
-                            </a>
-                            <a href="https://github.com/Vishva-1725/To-Do-List" target="_blank" title="View Code">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
+<span class="tk-d">@app.get</span>(<span class="tk-s">"/solutions"</span>)
+<span class="tk-k">def</span> <span class="tk-f">build</span>():
+    <span class="tk-k">return</span> {
+        <span class="tk-s">"ideas"</span>: <span class="tk-s">"functional applications"</span>,
+        <span class="tk-s">"systems"</span>: <span class="tk-s">"connected via REST APIs"</span>,
+        <span class="tk-s">"workflows"</span>: <span class="tk-s">"automated"</span>,
+        <span class="tk-s">"manual_work"</span>: <span class="tk-n">None</span>,
+    }<span class="caret"></span></code></pre>
                     </div>
-                    <div class="project-info">
-                        <h3>Advanced To-Do List</h3>
-                        <p>Feature-rich task management application with CRUD operations, local storage, priority tags, and dark mode.</p>
-                        <div class="project-tech">
-                            <span>React</span>
-                            <span>JavaScript</span>
-                            <span>Local Storage</span>
-                            <span>CSS</span>
-                        </div>
-                    </div>
-                </div>
-
-            <!-- Project 7: Advanced Digital Clock -->
-                <div class="project-card" data-category="react javascript api">
-                    <div class="project-image">
-                      
-                                <!-- In your Digital Clock project card -->
-                                <div class="image-placeholder digital-clock">
-                                    <i class="fas fa-desktop"></i> <!-- Replace fa-clock with your chosen icon -->
-                                </div>
-                                <div class="project-links">
-                            <a href="https://vishva-1725.github.io/Digital-Clock/" target="_blank" title="Live Demo">
-                                <i class="fas fa-external-link-alt"></i>
-                            </a>
-                            <a href="https://github.com/vishva-1725/Digital-Clock" target="_blank" title="View Code">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Advanced Digital Clock</h3>
-                        <p>A sleek, real-time digital clock application that displays time with precision. Built to practice core JavaScript Date object manipulation and dynamic UI updates.</p>
-                        <div class="project-tech">
-                            <span>JavaScript</span>
-                            <span>HTML5</span>
-                            <span>CSS3</span>
-                            <span>Date API</span>
-                            <span>React</span>
-                        </div>
-                    </div>
-                </div>
-
-        <!-- Project 6: Digital Clock & Stopwatch -->
-        <div class="project-card" data-category="react javascript api">
-            <div class="project-image">
-                <div class="image-placeholder stopwatch">
-                    <i class="fas fa-stopwatch"></i> <!-- Changed from fa-clock to fa-stopwatch -->
-                </div>
-                <div class="project-links">
-                    <a href="https://vishva-1725.github.io/StopWatch/" target="_blank" title="Live Demo">
-                        <i class="fas fa-external-link-alt"></i>
-                    </a>
-                    <a href="https://vishva-1725.github.io/StopWatch/" target="_blank" title="View Code">
-                        <i class="fab fa-github"></i>
-                    </a>
+                    <span class="float-badge fb-1"><i class="fab fa-python"></i> Python</span>
+                    <span class="float-badge fb-2"><i class="fas fa-bolt"></i> FastAPI</span>
+                    <span class="float-badge fb-3"><i class="fas fa-gears"></i> Automation</span>
                 </div>
             </div>
-            <div class="project-info">
-                <h3>Digital Clock & Stopwatch</h3> <!-- Keep this title -->
-                <p>A dual-function time application featuring a real-time digital clock and a precision stopwatch with lap timing functionality. Demonstrates advanced JavaScript timing controls.</p> <!-- Updated description -->
-                <div class="project-tech">
-                    <span>JavaScript</span>
-                    <span>Date API</span>
-                    <span>setInterval</span> <!-- More specific tech -->
-                    <span>CSS Animations</span>
-                    <span>React</span>
-                </div>
-            </div>
-        </div>
-                    </div>
-                </div>
-            </section>
 
-            <!-- Skills Section -->
-            <section id="skills" class="skills">
-                <div class="container">
-                    <h2 class="section-title">My <span>Skills</span></h2>
-                    <p class="section-subtitle">Technologies and tools I work with</p>
-                    
-                    <div class="skills-grid">
-                        <div class="skill-category">
-                            <h3><i class="fas fa-code"></i> Frontend</h3>
-                            <div class="skill-items">
-                                <div class="skill-item">
-                                    <span>React</span>
-                                    <div class="skill-bar"><div class="skill-level" style="width: 85%"></div></div>
+            <a href="#about" class="scroll-cue" aria-label="Scroll to About">
+                <span></span>
+            </a>
+        </section>
+
+        <!-- ========== About ========== -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-photo reveal" data-reveal="right">
+                        <!-- Orbiting tech icons -->
+                        <div class="photo-orbit" aria-hidden="true">
+                            <span class="orbit-icon oi-1"><i class="fab fa-python"></i></span>
+                            <span class="orbit-icon oi-2"><i class="fas fa-bolt"></i></span>
+                            <span class="orbit-icon oi-3"><i class="fas fa-database"></i></span>
+                        </div>
+
+                        <div class="photo-ring tilt">
+                            <div class="photo-frame avatar-frame">
+                                <div class="photo-bg" aria-hidden="true">
+                                    <span class="pb-sun"></span>
+                                    <span class="pb-ripple"></span>
+                                    <span class="pb-ripple pb-ripple-2"></span>
+                                    <span class="pb-ring pb-ring-1"></span>
+                                    <span class="pb-ring pb-ring-2"></span>
+                                    <span class="pb-dots"><i></i><i></i><i></i><i></i><i></i><i></i></span>
                                 </div>
-                                <div class="skill-item">
-                                    <span>JavaScript (ES6+)</span>
-                                    <div class="skill-bar"><div class="skill-level" style="width: 80%"></div></div>
-                                </div>
-                                <div class="skill-item">
-                                    <span>HTML5 & CSS3</span>
-                                    <div class="skill-bar"><div class="skill-level" style="width: 90%"></div></div>
-                                </div>
-                                <div class="skill-item">
-                                    <span>Responsive Design</span>
-                                    <div class="skill-bar"><div class="skill-level" style="width: 85%"></div></div>
-                                </div>
+                                <span class="speech" aria-hidden="true">Hi, I'm Vishva! 👋</span>
+                                <span class="avatar-shadow" aria-hidden="true"></span>
+                                <img class="avatar-photo" src="img/vishva.png" alt="Vishva S" width="820" height="1024"
+                                     onload="this.parentElement.classList.add('has-photo')"
+                                     onerror="this.remove()">
+                                <svg class="avatar" viewBox="0 0 400 500" role="img" aria-labelledby="avatar-title">
+                                    <title id="avatar-title">Cartoon illustration of Vishva waving</title>
+                                    <!-- backdrop -->
+                                    <circle cx="200" cy="250" r="165" class="av-backdrop"/>
+
+                                    <g class="av-body">
+                                        <!-- jacket -->
+                                        <path d="M58 500 L62 410 Q70 345 145 322 L255 322 Q330 345 338 410 L342 500 Z" fill="#8aa6c1"/>
+                                        <path d="M62 430 Q66 370 110 340 L118 500 L58 500 Z" fill="#7b97b2"/>
+                                        <!-- t-shirt -->
+                                        <path d="M158 322 L242 322 L238 500 L162 500 Z" fill="#f4f1ea"/>
+                                        <path d="M172 322 Q200 346 228 322 Z" fill="#8d5a3b"/>
+                                        <!-- collar / lapels -->
+                                        <path d="M158 322 L134 334 L166 430 L178 350 Z" fill="#9db6ce"/>
+                                        <path d="M242 322 L266 334 L234 430 L222 350 Z" fill="#9db6ce"/>
+                                        <!-- seams & pockets -->
+                                        <path d="M95 420 L140 420 M260 420 L305 420" stroke="#6f8ba6" stroke-width="3" stroke-linecap="round"/>
+                                        <rect x="98" y="428" width="38" height="30" rx="4" fill="none" stroke="#6f8ba6" stroke-width="3"/>
+                                        <rect x="264" y="428" width="38" height="30" rx="4" fill="none" stroke="#6f8ba6" stroke-width="3"/>
+                                        <circle cx="117" cy="436" r="3" fill="#e0c48a"/>
+                                        <circle cx="283" cy="436" r="3" fill="#e0c48a"/>
+
+                                        <!-- neck -->
+                                        <rect x="176" y="250" width="48" height="80" rx="18" fill="#8d5a3b"/>
+                                        <path d="M176 272 Q200 292 224 272 L224 262 L176 262 Z" fill="#74472d"/>
+
+                                        <g class="av-head">
+                                            <!-- ears -->
+                                            <ellipse cx="133" cy="198" rx="13" ry="19" fill="#8d5a3b"/>
+                                            <ellipse cx="267" cy="198" rx="13" ry="19" fill="#8d5a3b"/>
+                                            <ellipse cx="134" cy="199" rx="6" ry="10" fill="#74472d"/>
+                                            <ellipse cx="266" cy="199" rx="6" ry="10" fill="#74472d"/>
+                                            <!-- face -->
+                                            <ellipse cx="200" cy="192" rx="68" ry="80" fill="#9a6544"/>
+                                            <!-- stubble along jaw -->
+                                            <path d="M140 215 Q148 262 200 274 Q252 262 260 215 Q250 250 200 258 Q150 250 140 215 Z" fill="#2a1d16" opacity=".22"/>
+
+                                            <!-- hair -->
+                                            <g fill="#1b1410">
+                                                <path d="M130 185 Q120 105 200 96 Q280 105 270 185 Q266 150 244 140 Q200 130 156 140 Q134 150 130 185 Z"/>
+                                                <circle cx="138" cy="150" r="17"/>
+                                                <circle cx="262" cy="150" r="17"/>
+                                                <circle cx="148" cy="124" r="20"/>
+                                                <circle cx="252" cy="124" r="20"/>
+                                                <circle cx="168" cy="104" r="22"/>
+                                                <circle cx="232" cy="104" r="22"/>
+                                                <circle cx="200" cy="96" r="24"/>
+                                                <circle cx="182" cy="82" r="17"/>
+                                                <circle cx="218" cy="82" r="17"/>
+                                                <circle cx="200" cy="72" r="14"/>
+                                                <circle cx="160" cy="88" r="13"/>
+                                                <circle cx="240" cy="88" r="13"/>
+                                                <circle cx="176" cy="132" r="13"/>
+                                                <circle cx="224" cy="130" r="13"/>
+                                                <circle cx="200" cy="128" r="12"/>
+                                            </g>
+                                            <!-- curl highlights -->
+                                            <g fill="none" stroke="#3a2c24" stroke-width="3" stroke-linecap="round">
+                                                <path d="M160 100 q8 -8 16 0"/>
+                                                <path d="M192 88 q8 -8 16 0"/>
+                                                <path d="M226 100 q8 -8 16 0"/>
+                                                <path d="M142 128 q7 -7 14 0"/>
+                                                <path d="M246 128 q7 -7 14 0"/>
+                                            </g>
+
+                                            <!-- eyebrows -->
+                                            <path d="M158 164 Q173 155 189 163" stroke="#1b1410" stroke-width="6" fill="none" stroke-linecap="round"/>
+                                            <path d="M211 163 Q227 155 242 164" stroke="#1b1410" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+                                            <!-- eyes -->
+                                            <g class="av-eyes">
+                                                <ellipse cx="174" cy="186" rx="12" ry="9" fill="#fff"/>
+                                                <ellipse cx="226" cy="186" rx="12" ry="9" fill="#fff"/>
+                                                <circle cx="176" cy="187" r="5.5" fill="#1b1410"/>
+                                                <circle cx="228" cy="187" r="5.5" fill="#1b1410"/>
+                                                <circle cx="178" cy="185" r="1.8" fill="#fff"/>
+                                                <circle cx="230" cy="185" r="1.8" fill="#fff"/>
+                                            </g>
+
+                                            <!-- nose -->
+                                            <path d="M199 196 Q192 214 199 218 Q205 219 209 214" stroke="#6b3f27" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                                            <!-- cheeks -->
+                                            <ellipse cx="160" cy="214" rx="11" ry="6" fill="#c0715a" opacity=".35"/>
+                                            <ellipse cx="240" cy="214" rx="11" ry="6" fill="#c0715a" opacity=".35"/>
+
+                                            <!-- moustache -->
+                                            <path d="M178 231 Q200 218 222 231 Q211 228 200 229 Q189 228 178 231 Z" fill="#1b1410"/>
+                                            <!-- smile -->
+                                            <path d="M184 238 Q200 256 216 238 Z" fill="#5a2418"/>
+                                            <path d="M187 238 L213 238 Q211 243 200 243 Q189 243 187 238 Z" fill="#fff"/>
+                                            <!-- goatee -->
+                                            <path d="M188 258 Q200 252 212 258 Q208 272 200 273 Q192 272 188 258 Z" fill="#1b1410" opacity=".85"/>
+                                        </g>
+                                    </g>
+
+                                    <!-- waving arm -->
+                                    <g class="av-arm">
+                                        <path d="M300 352 L338 296" stroke="#8aa6c1" stroke-width="46" stroke-linecap="round"/>
+                                        <g class="av-forearm">
+                                            <path d="M338 296 L346 222" stroke="#8aa6c1" stroke-width="40" stroke-linecap="round"/>
+                                            <path d="M328 224 L366 226" stroke="#7b97b2" stroke-width="10" stroke-linecap="round"/>
+                                            <!-- hand -->
+                                            <g fill="#9a6544">
+                                                <ellipse cx="348" cy="190" rx="24" ry="26"/>
+                                                <rect x="326" y="140" width="11" height="44" rx="5.5" transform="rotate(-12 331 162)"/>
+                                                <rect x="339" y="132" width="11" height="48" rx="5.5" transform="rotate(-4 344 156)"/>
+                                                <rect x="352" y="134" width="11" height="46" rx="5.5" transform="rotate(5 357 157)"/>
+                                                <rect x="364" y="144" width="10" height="40" rx="5" transform="rotate(14 369 164)"/>
+                                                <rect x="312" y="182" width="30" height="11" rx="5.5" transform="rotate(-35 327 187)"/>
+                                            </g>
+                                            <path d="M336 200 Q348 208 360 200" stroke="#74472d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                        </g>
+                                    </g>
+                                </svg>
+                                <span class="photo-shine" aria-hidden="true"></span>
                             </div>
                         </div>
 
-                        <div class="skill-category">
-                            <h3><i class="fas fa-tools"></i> Tools & Libraries</h3>
-                            <div class="skill-items">
-                                <div class="skill-item">
-                                    <span>Git & GitHub</span>
-                                    <div class="skill-bar"><div class="skill-level" style="width: 75%"></div></div>
-                                </div>
-                                <div class="skill-item">
-                                    <span>VS Code</span>
-                                    <div class="skill-bar"><div class="skill-level" style="width: 80%"></div></div>
-                                </div>
-                                <div class="skill-item">
-                                    <span>REST APIs</span>
-                                    <div class="skill-bar"><div class="skill-level" style="width: 70%"></div></div>
-                                </div>
-                                <div class="skill-item">
-                                    <span>Chrome DevTools</span>
-                                    <div class="skill-bar"><div class="skill-level" style="width: 75%"></div></div>
-                                </div>
+                        <div class="photo-card pc-work">
+                            <i class="fas fa-briefcase" aria-hidden="true"></i>
+                            <div>
+                                <strong>TYASuite Software Solutions</strong>
+                                <span>Apr 2025 – Present</span>
                             </div>
                         </div>
 
-                        <div class="skill-category">
-                            <h3><i class="fas fa-chart-line"></i> Additional</h3>
-                            <div class="skill-items">
-                                <div class="skill-item">
-                                    <span>UI/UX Principles</span>
-                                    <div class="skill-bar"><div class="skill-level" style="width: 70%"></div></div>
-                                </div>
-                                <div class="skill-item">
-                                    <span>Python Basics</span>
-                                    <div class="skill-bar"><div class="skill-level" style="width: 60%"></div></div>
-                                </div>
-                                <div class="skill-item">
-                                    <span>Web Analytics</span>
-                                    <div class="skill-bar"><div class="skill-level" style="width: 85%"></div></div>
-                                </div>
-                                <div class="skill-item">
-                                    <span>SEO Fundamentals</span>
-                                    <div class="skill-bar"><div class="skill-level" style="width: 80%"></div></div>
-                                </div>
+                        <a href="#certification" class="photo-card pc-cert">
+                            <i class="fas fa-award" aria-hidden="true"></i>
+                            <div>
+                                <strong>Python Certified</strong>
+                                <span>ITVedant &middot; 2023</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="about-body">
+                        <header class="section-head reveal">
+                            <span class="eyebrow">01 &middot; About Me</span>
+                            <h2 class="section-title">Curiosity drives me. <span class="text-gradient">Technology inspires me.</span></h2>
+                        </header>
+
+                        <div class="about-text reveal">
+                            <p>
+                                I'm a <strong>BCA graduate</strong> with a curious mind and a passion for understanding how
+                                technology works. I enjoy exploring new tools, experimenting with code and finding smarter
+                                ways to solve everyday problems.
+                            </p>
+                            <p>
+                                My interests lie in <strong>Python development</strong>, <strong>backend technologies</strong>,
+                                <strong>API integration</strong> and <strong>automation</strong>. Through hands-on projects and
+                                professional experience, I have developed a practical understanding of building applications,
+                                connecting systems and automating repetitive workflows.
+                            </p>
+                            <p>
+                                I believe every challenge is an opportunity to learn something new. I'm always eager to expand
+                                my knowledge, take on new challenges and turn ideas into meaningful solutions.
+                            </p>
+                        </div>
+
+                        <ul class="interests reveal" aria-label="Interests">
+                            <li><i class="fab fa-python" aria-hidden="true"></i> Python development</li>
+                            <li><i class="fas fa-server" aria-hidden="true"></i> Backend technologies</li>
+                            <li><i class="fas fa-plug" aria-hidden="true"></i> API integration</li>
+                            <li><i class="fas fa-gears" aria-hidden="true"></i> Automation</li>
+                        </ul>
+
+                        <ul class="stats reveal">
+                            <li>
+                                <strong><span data-count="3">3</span></strong>
+                                <span>Professional projects</span>
+                            </li>
+                            <li>
+                                <strong><span data-count="6">6</span>+</strong>
+                                <span>Personal projects</span>
+                            </li>
+                            <li>
+                                <strong><span data-count="2023" data-from="2013">2023</span></strong>
+                                <span>Python certified</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== Experience ========== -->
+        <section id="experience" class="section section-alt">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="eyebrow">02 &middot; Professional Experience</span>
+                    <h2 class="section-title">Turning professional experience into technical growth.</h2>
+                </header>
+
+                <article class="exp-card reveal spotlight">
+                    <div class="exp-head">
+                        <div class="exp-logo">
+                            <span class="exp-logo-inner">
+                                <img class="exp-logo-img" src="img/tyasuite-logo.png" alt="TYASuite logo" width="120" height="28"
+                                     onload="this.closest('.exp-logo').classList.add('has-img')"
+                                     onerror="this.remove()">
+                                <i class="fas fa-building exp-logo-icon" aria-hidden="true"></i>
+                            </span>
+                            <span class="exp-logo-live" title="Currently working here" aria-hidden="true"></span>
+                        </div>
+                        <div class="exp-title">
+                            <h3>TYASuite Software Solutions Pvt. Ltd.</h3>
+                            <p class="exp-role">Digital Marketing Executive</p>
+                            <p class="exp-meta"><i class="fas fa-location-dot" aria-hidden="true"></i> Bengaluru, India</p>
+                        </div>
+                        <span class="exp-date"><span class="status-dot" aria-hidden="true"></span> April 2025 – Present</span>
+                    </div>
+
+                    <p class="exp-desc">
+                        Joined as a Digital Marketing Intern and progressed to a full-time position after six months,
+                        expanding my experience across website development, SEO and business automation.
+                    </p>
+
+                    <ol class="exp-steps">
+                        <li><span class="step-tag">Apr 2025</span> Digital Marketing Intern</li>
+                        <li><span class="step-tag">+6 months</span> Digital Marketing Executive (full-time)</li>
+                    </ol>
+
+                    <h4 class="exp-sub">Key Contributions</h4>
+                    <ul class="exp-points">
+                        <li class="reveal" data-reveal="left"><i class="fas fa-globe" aria-hidden="true"></i> Contributed to the revamp and development of the TYASuite corporate website.</li>
+                        <li class="reveal" data-reveal="left"><i class="fas fa-file-invoice" aria-hidden="true"></i> Developed a dedicated product landing page for ZeroTouch AI Invoice Automation.</li>
+                        <li class="reveal" data-reveal="left"><i class="fas fa-pen-ruler" aria-hidden="true"></i> Worked on website maintenance, content implementation and layout improvements.</li>
+                        <li class="reveal" data-reveal="left"><i class="fab fa-python" aria-hidden="true"></i> Developed a Python-based reporting automation application using FastAPI and Google APIs.</li>
+                        <li class="reveal" data-reveal="left"><i class="fas fa-chart-line" aria-hidden="true"></i> Integrated Google Analytics 4 and Google Search Console to automate website performance reporting.</li>
+                        <li class="reveal" data-reveal="left"><i class="fas fa-gears" aria-hidden="true"></i> Implemented workflow automation using Make to simplify repetitive business activities.</li>
+                        <li class="reveal" data-reveal="left"><i class="fas fa-magnifying-glass-chart" aria-hidden="true"></i> Supported on-page SEO, keyword research and website performance monitoring.</li>
+                    </ul>
+
+                    <ul class="tags">
+                        <li>Python</li><li>FastAPI</li><li>Google APIs</li><li>GA4</li><li>Search Console</li><li>Make</li><li>HTML</li><li>CSS</li><li>SEO</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========== Projects ========== -->
+        <section id="projects" class="section">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="eyebrow">03 &middot; Featured Projects</span>
+                    <h2 class="section-title">From ideas to real-world applications.</h2>
+                    <p class="section-lead">A collection of professional and personal projects that demonstrate my technical capabilities, problem-solving approach and passion for building practical solutions.</p>
+                </header>
+
+                <div class="featured-grid">
+                    <!-- GA4 & GSC reporting -->
+                    <article class="feature-card feature-wide reveal spotlight">
+                        <div class="feature-visual fv-report has-gif">
+                            <img class="thumb-gif" src="img/projects/ga4-report.jpg" alt="GA4 and Search Console reporting system illustration" width="900" height="900" loading="lazy" decoding="async">
+                            <span class="fv-chip fv-chip-1"><i class="fas fa-arrow-trend-up"></i> +24% clicks</span>
+                            <span class="fv-chip fv-chip-2"><i class="fas fa-file-lines"></i> Report ready</span>
+                        </div>
+                        <div class="feature-body">
+                            <span class="feature-label">Python &amp; API Automation &middot; Professional Project</span>
+                            <h3>Automated GA4 &amp; GSC Reporting System</h3>
+                            <p class="feature-desc">Developed an automated reporting application that integrates Google Analytics 4 and Google Search Console to simplify website performance analysis and reduce manual report preparation.</p>
+                            <h4 class="feature-sub">Key Features</h4>
+                            <ul class="feature-points feature-points-2col">
+                                <li>Integration with Google Analytics and Search Console APIs</li>
+                                <li>Custom reporting period selection</li>
+                                <li>Automated website performance comparisons</li>
+                                <li>Traffic and keyword performance reporting</li>
+                                <li>Automated charts and report generation</li>
+                            </ul>
+                            <ul class="project-tech">
+                                <li>Python</li><li>FastAPI</li><li>REST APIs</li><li>Google APIs</li>
+                            </ul>
+                            <div class="project-links">
+                                <span class="link-pending" title="Link coming soon" aria-disabled="true">View Project <i class="fas fa-clock" aria-hidden="true"></i></span>
+                                <span class="link-pending" title="Link coming soon" aria-disabled="true">Sample Report <i class="fas fa-clock" aria-hidden="true"></i></span>
+                                <a href="https://github.com/Vishva-1725/ga4-gsc-report-generator" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Source Code <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                             </div>
                         </div>
-                    </div>
-                </div>
-            </section>
+                    </article>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About <span>Me</span></h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <h3>From Digital Marketing to Frontend Development</h3>
-                    <p>Hello! I’m Vishva, a fresher frontend developer transitioning from a digital marketing background. 
-                        While I am at the beginning of my professional development journey, I have built a strong foundation 
-                        in HTML, CSS, JavaScript, and React, focusing on responsive design, clean layouts, and user-friendly interfaces.
-                    </p>
-                    <p>
-                        My experience in digital marketing helps me think beyond code. I understand SEO basics, page performance, and user behavior, 
-                        which allows me to build websites that are not only visually appealing but also practical and conversion-focused. This unique combination 
-                        helps me connect technical development with real business needs.
-                    </p>
-                    <p>
-                        Currently, I am learning Python to strengthen my programming skills and prepare for backend and full-stack development in the future. 
-                        As a fresher, I am highly motivated, quick to learn, and eager to apply my technical knowledge in real-world projects while continuously improving my skills.
-                    </p>
-                    <div class="about-stats">
-                        <div class="stat">
-                            <h4>5+</h4>
-                            <p>Projects Built</p>
+                    <!-- ZeroTouch -->
+                    <article class="feature-card reveal spotlight tilt">
+                        <div class="feature-visual fv-invoice has-gif">
+                            <img class="thumb-gif" src="img/projects/zerotouch-invoice.jpg" alt="Invoice scanning to approval illustration" width="900" height="900" loading="lazy" decoding="async">
                         </div>
-                        <div class="stat">
-                            <h4>100%</h4>
-                            <p>Code Responsive</p>
+                        <div class="feature-body">
+                            <span class="feature-label">Web Development &middot; Professional Project</span>
+                            <h3>ZeroTouch AI Invoice Automation Website</h3>
+                            <p class="feature-desc">Developed a dedicated product landing page for TYASuite's AI-powered invoice automation solution, focusing on website structure, visual presentation, content implementation and on-page SEO.</p>
+                            <ul class="project-tech">
+                                <li>HTML</li><li>CSS</li><li>Web Development</li><li>SEO</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://www.tyasuite.com/ai-zerotouch-invoice-automation/" target="_blank" rel="nofollow noopener">View Live Website <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            </div>
                         </div>
-                        <div class="stat">
-                            <h4>24/7</h4>
-                            <p>Learning Mindset</p>
+                    </article>
+
+                    <!-- Corporate revamp -->
+                    <article class="feature-card reveal spotlight tilt">
+                        <div class="feature-visual fv-corporate has-gif">
+                            <img class="thumb-gif" src="img/projects/corporate-website.jpg" alt="Layered website redesign illustration" width="900" height="900" loading="lazy" decoding="async">
+                        </div>
+                        <div class="feature-body">
+                            <span class="feature-label">Website Development &middot; Professional Project</span>
+                            <h3>TYASuite Corporate Website Revamp</h3>
+                            <p class="feature-desc">Contributed to the revamp and ongoing maintenance of the corporate website, supporting page development, content implementation, layout improvements and SEO initiatives.</p>
+                            <ul class="project-tech">
+                                <li>HTML</li><li>CSS</li><li>Web Development</li><li>SEO</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://www.tyasuite.com/" target="_blank" rel="nofollow noopener">View Live Website <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <header class="subhead reveal">
+                    <div>
+                        <h3>Personal Development Projects</h3>
+                        <p>A collection of independent projects built to strengthen my programming fundamentals, API integration, frontend development and problem-solving skills.</p>
+                    </div>
+                    <div class="filters" role="group" aria-label="Filter web projects">
+                        <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+                        <button class="filter-btn" type="button" data-filter="react" aria-pressed="false">React</button>
+                        <button class="filter-btn" type="button" data-filter="javascript" aria-pressed="false">JavaScript</button>
+                        <button class="filter-btn" type="button" data-filter="api" aria-pressed="false">API</button>
+                    </div>
+                </header>
+
+                <div class="projects-grid">
+                    <article class="project-card reveal" data-category="javascript api">
+                        <div class="project-thumb thumb-amber has-gif"><img class="thumb-gif" src="img/projects/amazon.jpg" alt="E-commerce storefront illustration" width="900" height="900" loading="lazy" decoding="async"></div>
+                        <div class="project-body">
+                            <h4>Amazon Replica</h4>
+                            <p>E-commerce UI with product listing, category, price and rating filters, and a cart powered by the FakeStore API.</p>
+                            <ul class="project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>FakeStore API</li></ul>
+                            <div class="project-links">
+                                <a href="https://vishva-1725.github.io/Amazon/" target="_blank" rel="noopener">Live <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                                <a href="https://github.com/Vishva-1725/Amazon" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal" data-category="javascript">
+                        <div class="project-thumb thumb-red has-gif"><img class="thumb-gif" src="img/projects/youtube.jpg" alt="Video streaming interface illustration" width="900" height="900" loading="lazy" decoding="async"></div>
+                        <div class="project-body">
+                            <h4>YouTube Interface Clone</h4>
+                            <p>Recreation of the YouTube homepage layout, video grid and sidebar navigation with modern CSS.</p>
+                            <ul class="project-tech"><li>HTML5</li><li>CSS3</li><li>Flexbox/Grid</li></ul>
+                            <div class="project-links">
+                                <a href="https://vishva-1725.github.io/Youtube/" target="_blank" rel="noopener">Live <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                                <a href="https://github.com/Vishva-1725/Youtube" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal" data-category="javascript">
+                        <div class="project-thumb thumb-violet has-gif"><img class="thumb-gif" src="img/projects/rock-paper-scissors.jpg" alt="Rock paper scissors cards illustration" width="900" height="900" loading="lazy" decoding="async"></div>
+                        <div class="project-body">
+                            <h4>Rock Paper Scissors</h4>
+                            <p>Game against a computer opponent with score tracking, statistics and difficulty levels.</p>
+                            <ul class="project-tech"><li>JavaScript</li><li>HTML5</li><li>CSS3</li></ul>
+                            <div class="project-links">
+                                <a href="https://vishva-1725.github.io/Rock-Paper-Scissor/" target="_blank" rel="noopener">Live <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                                <a href="https://github.com/Vishva-1725/Rock-Paper-Scissor" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal" data-category="react javascript">
+                        <div class="project-thumb thumb-green has-gif"><img class="thumb-gif" src="img/projects/todo.jpg" alt="Task list illustration" width="900" height="900" loading="lazy" decoding="async"></div>
+                        <div class="project-body">
+                            <h4>Advanced To-Do List</h4>
+                            <p>Task manager with CRUD, priority tags, dark mode and local storage persistence.</p>
+                            <ul class="project-tech"><li>React</li><li>JavaScript</li><li>Local Storage</li></ul>
+                            <div class="project-links">
+                                <a href="https://vishva-1725.github.io/To-Do-List/" target="_blank" rel="noopener">Live <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                                <a href="https://github.com/Vishva-1725/To-Do-List" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal" data-category="react javascript api">
+                        <div class="project-thumb thumb-blue has-gif"><img class="thumb-gif" src="img/projects/digital-clock.jpg" alt="Digital clock illustration" width="900" height="900" loading="lazy" decoding="async"></div>
+                        <div class="project-body">
+                            <h4>Advanced Digital Clock</h4>
+                            <p>Real-time clock built to practise JavaScript Date handling and dynamic UI updates.</p>
+                            <ul class="project-tech"><li>React</li><li>JavaScript</li><li>Date API</li></ul>
+                            <div class="project-links">
+                                <a href="https://vishva-1725.github.io/Digital-Clock/" target="_blank" rel="noopener">Live <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                                <a href="https://github.com/Vishva-1725/Digital-Clock" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal" data-category="react javascript api">
+                        <div class="project-thumb thumb-teal has-gif"><img class="thumb-gif" src="img/projects/stopwatch.jpg" alt="Stopwatch interface illustration" width="900" height="900" loading="lazy" decoding="async"></div>
+                        <div class="project-body">
+                            <h4>Clock &amp; Stopwatch</h4>
+                            <p>Live clock plus a precision stopwatch with lap timing.</p>
+                            <ul class="project-tech"><li>React</li><li>JavaScript</li><li>setInterval</li></ul>
+                            <div class="project-links">
+                                <a href="https://vishva-1725.github.io/StopWatch/" target="_blank" rel="noopener">Live <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                                <a href="https://github.com/Vishva-1725/StopWatch" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="projects-more reveal">
+                    <a href="https://github.com/Vishva-1725" target="_blank" rel="noopener" class="btn btn-ghost magnetic">
+                        <i class="fab fa-github" aria-hidden="true"></i> More on GitHub
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== Skills ========== -->
+        <section id="skills" class="section section-alt">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="eyebrow">04 &middot; Technical Skills</span>
+                    <h2 class="section-title">Technologies I work with.</h2>
+                </header>
+
+                <div class="skills-grid">
+                    <article class="skill-card reveal spotlight" data-reveal="zoom">
+                        <div class="skill-card-head">
+                            <span class="skill-icon"><i class="fab fa-python" aria-hidden="true"></i></span>
+                            <h3>Python &amp; Backend Development</h3>
+                        </div>
+                        <ul class="tags"><li>Python</li><li>FastAPI</li><li>REST APIs</li><li>API Integration</li></ul>
+                    </article>
+                    <article class="skill-card reveal spotlight" data-reveal="zoom">
+                        <div class="skill-card-head">
+                            <span class="skill-icon"><i class="fas fa-gears" aria-hidden="true"></i></span>
+                            <h3>Automation</h3>
+                        </div>
+                        <ul class="tags"><li>Python Scripting</li><li>Report Automation</li><li>Workflow Automation</li><li>Make</li></ul>
+                    </article>
+                    <article class="skill-card reveal spotlight" data-reveal="zoom">
+                        <div class="skill-card-head">
+                            <span class="skill-icon"><i class="fas fa-database" aria-hidden="true"></i></span>
+                            <h3>Database</h3>
+                        </div>
+                        <ul class="tags"><li>MySQL</li><li>SQL</li></ul>
+                    </article>
+                    <article class="skill-card reveal spotlight" data-reveal="zoom">
+                        <div class="skill-card-head">
+                            <span class="skill-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
+                            <h3>Web Development</h3>
+                        </div>
+                        <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>React</li></ul>
+                    </article>
+                    <article class="skill-card reveal spotlight" data-reveal="zoom">
+                        <div class="skill-card-head">
+                            <span class="skill-icon"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i></span>
+                            <h3>Development Tools</h3>
+                        </div>
+                        <ul class="tags"><li>Git</li><li>GitHub</li><li>Visual Studio Code</li><li>AI-assisted Development</li></ul>
+                    </article>
+                    <article class="skill-card reveal spotlight" data-reveal="zoom">
+                        <div class="skill-card-head">
+                            <span class="skill-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></span>
+                            <h3>Web Analytics &amp; SEO</h3>
+                        </div>
+                        <ul class="tags"><li>Google Analytics 4</li><li>Google Search Console</li><li>On-Page SEO</li></ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== Education ========== -->
+        <section id="education" class="section">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="eyebrow">05 &middot; Education &amp; Certifications</span>
+                    <h2 class="section-title">Building a strong technical foundation.</h2>
+                </header>
+
+                <div class="edu-cards">
+                    <article class="cert-feature reveal spotlight" data-reveal="zoom">
+                        <div class="cert-seal cert-seal-alt" aria-hidden="true">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span class="cert-seal-ring"></span>
+                        </div>
+                        <div class="cert-content">
+                            <span class="feature-label">Degree &middot; 2023</span>
+                            <h3>Bachelor of Computer Applications (BCA)</h3>
+                            <p class="edu-school"><i class="fas fa-building-columns" aria-hidden="true"></i> Arignar Anna College (Arts &amp; Science), Krishnagiri</p>
+                            <p>Developed an academic foundation in programming, computer applications and software development.</p>
+                        </div>
+                    </article>
+
+                    <article class="cert-feature reveal spotlight" data-reveal="zoom">
+                        <div class="cert-seal" aria-hidden="true">
+                            <i class="fab fa-python"></i>
+                            <span class="cert-seal-ring"></span>
+                        </div>
+                        <div class="cert-content">
+                            <span class="feature-label">Certification &middot; ITVedant &middot; 2023</span>
+                            <h3>Python Developer Certification</h3>
+                            <p>Completed Python developer training with foundational knowledge of Python programming, backend development and relational databases.</p>
+                        </div>
+                        <span class="cert-year" aria-hidden="true">2023</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== Resume ========== -->
+        <section id="resume" class="section section-alt resume-section">
+            <div class="container">
+                <div class="resume-grid">
+                    <div class="resume-copy">
+                        <header class="section-head reveal">
+                            <span class="eyebrow">06 &middot; Resume</span>
+                            <h2 class="section-title">Everything on <span class="text-gradient">one page.</span></h2>
+                            <p class="section-lead">A quick snapshot of my skills, projects and experience. Preview it here or download the PDF.</p>
+                        </header>
+
+                        <p class="resume-role reveal"><i class="fas fa-id-badge" aria-hidden="true"></i> Python Developer &middot; FastAPI &middot; Workflow Automation</p>
+
+                        <ul class="resume-facts reveal">
+                            <li><button type="button" class="rf-item" data-view="certs" aria-pressed="false"><span class="rf-icon"><i class="fab fa-python" aria-hidden="true"></i></span><div><strong>Python Developer Course</strong><span>IT Vedant &middot; 2023</span></div><em class="rf-cue"><i class="fas fa-award" aria-hidden="true"></i> View certificates</em></button></li>
+                            <li><button type="button" class="rf-item" data-view="degree" aria-pressed="false"><span class="rf-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></span><div><strong>BCA Graduate</strong><span>Arignar Anna College &middot; 2023</span></div><em class="rf-cue"><i class="fas fa-scroll" aria-hidden="true"></i> View certificate</em></button></li>
+                            <li><a class="rf-item" href="https://www.tyasuite.com/" target="_blank" rel="nofollow noopener"><span class="rf-icon"><i class="fas fa-briefcase" aria-hidden="true"></i></span><div><strong>TYASuite Software Solutions</strong><span>April 2025 &ndash; Present</span></div><em class="rf-cue"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Visit website</em></a></li>
+                            <li><a class="rf-item" href="https://github.com/Vishva-1725/ga4-gsc-report-generator" target="_blank" rel="noopener"><span class="rf-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></span><div><strong>GA4 &amp; GSC Reporting App</strong><span>Python &middot; FastAPI</span></div><em class="rf-cue"><i class="fab fa-github" aria-hidden="true"></i> Source code</em></a></li>
+                        </ul>
+
+                        <div class="resume-actions reveal">
+                            <a href="Resume/Vishva_Resume.pdf" download="Vishva_S_Resume.pdf" class="btn btn-primary magnetic" id="stage-download"><i class="fas fa-file-arrow-down" aria-hidden="true"></i> <span>Download Resume</span></a>
+                            <a href="Resume/Vishva_Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost magnetic" id="stage-open"><i class="fas fa-eye" aria-hidden="true"></i> <span>Open Full View</span></a>
                         </div>
                     </div>
-                </div>
-                <div class="about-image">
-                    <div class="code-snippet">
-                        <pre><code>// My Development Philosophy
-const develop = () => {
-  while(alive) {
-    code();
-    learn();
-    build();
-    deploy();
-  }
-};
 
-// Current Focus
-const skills = {
-  frontend: ['React', 'JavaScript', 'CSS'],
-  tools: ['Git', 'VS Code', 'APIs'],
-  learning: ['Python', 'Django' , 'MySql']
-};</code></pre>
+                    <div class="resume-stage reveal" data-reveal="right" data-view="resume" id="resume-stage">
+                        <span class="resume-sheet rs-back" aria-hidden="true"></span>
+                        <span class="resume-sheet rs-mid" aria-hidden="true"></span>
+
+                        <!-- Resume -->
+                        <div class="stage-panel sp-resume is-active" data-panel="resume">
+                            <a href="Resume/Vishva_Resume.pdf" target="_blank" rel="noopener" class="resume-paper tilt" aria-label="Open resume PDF">
+                                <img src="img/resume-preview.jpg" alt="Preview of Vishva S resume" width="760" height="1075" loading="lazy">
+                                <span class="resume-scan" aria-hidden="true"></span>
+                                <span class="resume-hover"><i class="fas fa-up-right-from-square" aria-hidden="true"></i> Open PDF</span>
+                            </a>
+                            <span class="resume-badge rb-1" aria-hidden="true"><i class="fas fa-file-pdf"></i> PDF &middot; 1 page</span>
+                            <span class="resume-badge rb-2" aria-hidden="true"><i class="fas fa-circle-check"></i> Updated</span>
+                        </div>
+
+                        <!-- Course certificates -->
+                        <div class="stage-panel sp-certs" data-panel="certs" aria-hidden="true">
+                            <div class="cert-stack" id="cert-stack">
+                            <button type="button" class="cert-frame" data-i="0" data-title="Python &amp; Django Framework" data-org="IT Vedant" data-date="02 May 2024" data-file="img/certs/itvedant-python-django.jpg" aria-label="Certificate 1 of 4: Python and Django Framework">
+                                <img src="img/certs/itvedant-python-django.jpg" alt="Python and Django Framework certificate" width="1280" height="989" loading="lazy">
+                            </button>
+                            <button type="button" class="cert-frame" data-i="1" data-title="Programming Foundation &amp; SQL" data-org="IT Vedant" data-date="02 May 2024" data-file="img/certs/itvedant-programming-sql.jpg" aria-label="Certificate 2 of 4: Programming Foundation and SQL">
+                                <img src="img/certs/itvedant-programming-sql.jpg" alt="Programming Foundation and SQL certificate" width="1280" height="989" loading="lazy">
+                            </button>
+                            <button type="button" class="cert-frame" data-i="2" data-title="Web Designing Basics" data-org="IT Vedant" data-date="02 May 2024" data-file="img/certs/itvedant-web-design.jpg" aria-label="Certificate 3 of 4: Web Designing Basics">
+                                <img src="img/certs/itvedant-web-design.jpg" alt="Web Designing Basics certificate" width="1280" height="989" loading="lazy">
+                            </button>
+                            <button type="button" class="cert-frame" data-i="3" data-title="Python for Web Development" data-org="IBM Developer Skills Network &middot; IT Vedant" data-date="IBM certified" data-file="Certificates/IBM-Python-for-Web-Development.pdf" aria-label="Certificate 4 of 4: Python for Web Development">
+                                <img src="img/certs/ibm-python-web-development.jpg" alt="Python for Web Development certificate" width="1280" height="989" loading="lazy">
+                            </button>
+                            </div>
+                            <div class="cert-caption">
+                                <strong id="cert-title">Python &amp; Django Framework</strong>
+                                <span id="cert-meta">IT Vedant &middot; 02 May 2024</span>
+                            </div>
+                            <div class="cert-tabs" role="group" aria-label="Choose certificate">
+                            <button type="button" class="cert-tab is-active" data-i="0">Python &amp; Django</button>
+                            <button type="button" class="cert-tab" data-i="1">Programming &amp; SQL</button>
+                            <button type="button" class="cert-tab" data-i="2">Web Design</button>
+                            <button type="button" class="cert-tab" data-i="3">IBM Python Web</button>
+                            </div>
+                            <p class="cert-hint"><i class="fas fa-hand-pointer" aria-hidden="true"></i> Click the certificate to see the next one</p>
+                        </div>
+
+                        <!-- Degree -->
+                        <div class="stage-panel sp-degree" data-panel="degree" aria-hidden="true">
+                            <a href="img/certs/bca-provisional-certificate.jpg" target="_blank" rel="noopener" class="cert-frame cert-frame-solo" aria-label="Open BCA provisional certificate">
+                                <img src="img/certs/bca-provisional-certificate.jpg" alt="BCA provisional certificate, Periyar University" width="1600" height="1260" loading="lazy">
+                                <span class="resume-hover"><i class="fas fa-up-right-from-square" aria-hidden="true"></i> Open full size</span>
+                            </a>
+                            <div class="cert-caption">
+                                <strong>Bachelor of Computer Applications</strong>
+                                <span>Provisional Certificate &middot; Periyar University &middot; 2023</span>
+                            </div>
+                        </div>
+
+                        <button type="button" class="stage-back" id="stage-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to resume</button>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Get In <span>Touch</span></h2>
-            <p class="section-subtitle">Feel free to reach out for collaborations or just a friendly hello</p>
-            
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <div>
-                            <h4>Email</h4>
-                            <p>vishvasaravanakumar2002@gmail.com</p>
+        <!-- ========== Contact ========== -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="contact-card reveal">
+                    <div class="contact-info">
+                        <span class="eyebrow">07 &middot; Contact</span>
+                        <h2 class="section-title">Let's build something meaningful.</h2>
+                        <p class="contact-lead">I'm open to opportunities where I can apply my programming, API integration and automation skills to solve real-world challenges. I'm excited to collaborate, contribute to impactful projects and grow alongside a team of technology professionals.</p>
+
+                        <div class="contact-actions">
+                            <a href="mailto:vishvasaravanakumar2002@gmail.com" class="btn btn-primary magnetic"><i class="fas fa-paper-plane" aria-hidden="true"></i> Get In Touch</a>
+                            <a href="Resume/Vishva_Resume.pdf" download="Vishva_S_Resume.pdf" class="btn btn-ghost magnetic"><i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download Resume</a>
                         </div>
+
+                        <ul class="contact-list">
+                            <li>
+                                <i class="fas fa-envelope" aria-hidden="true"></i>
+                                <div>
+                                    <span>Email</span>
+                                    <button type="button" class="copy-email" data-email="vishvasaravanakumar2002@gmail.com" title="Click to copy">
+                                        vishvasaravanakumar2002@gmail.com <i class="far fa-copy" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fab fa-github" aria-hidden="true"></i>
+                                <div>
+                                    <span>GitHub</span>
+                                    <a href="https://github.com/Vishva-1725" target="_blank" rel="noopener">github.com/Vishva-1725</a>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                                <div>
+                                    <span>LinkedIn</span>
+                                    <a href="https://www.linkedin.com/in/vishva-s-3b209b291/" target="_blank" rel="noopener">linkedin.com/in/vishva-s-3b209b291</a>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-location-dot" aria-hidden="true"></i>
+                                <div>
+                                    <span>Location</span>
+                                    <p>Bengaluru, India</p>
+                                </div>
+                            </li>
+                        </ul>
                     </div>
-                    <div class="contact-item">
-                        <i class="fab fa-github"></i>
-                        <div>
-                            <h4>GitHub</h4>
-                            <a href="https://github.com/Vishva-1725" target="_blank"><p>github.com/vishva-1725</p>
-                        </div></a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fab fa-linkedin"></i>
-                        <div>
-                            <h4>LinkedIn</h4>
-                          <a href="https://www.linkedin.com/in/vishva-s-3b209b291/" target="_blank"><p>linkedin.com/in/yourprofile</p></a>  
+
+                    <form class="contact-form" action="https://formspree.io/f/mrbnvebe" method="POST" novalidate>
+                        <input type="hidden" name="_subject" value="New message from portfolio">
+                        <div class="field-row">
+                            <div class="field">
+                                <input id="name" type="text" name="name" autocomplete="name" placeholder=" " required>
+                                <label for="name">Name</label>
+                            </div>
+                            <div class="field">
+                                <input id="email" type="email" name="email" autocomplete="email" placeholder=" " required>
+                                <label for="email">Email</label>
+                            </div>
                         </div>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <div>
-                            <h4>Location</h4>
-                            <p>[Bangalore, India]</p>
+                        <div class="field">
+                            <input id="subject" type="text" name="subject" placeholder=" " required>
+                            <label for="subject">Subject</label>
                         </div>
-                    </div>
+                        <div class="field">
+                            <textarea id="message" name="message" rows="5" placeholder=" " required></textarea>
+                            <label for="message">Message</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            Send message <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                        </button>
+                        <p class="form-status" role="status" aria-live="polite"></p>
+                    </form>
                 </div>
-                
-                <form class="contact-form" action="https://formspree.io/f/mrbnvebe" method="POST">
-                    <!-- Hidden fields for better functionality -->
-                    <input type="hidden" name="_subject" value="New Message from Portfolio Visitor">
-                    <input type="hidden" name="_replyto" placeholder="Your Email" required>
-                    
-                    <!-- Visible form fields -->
-                    <input type="text" name="name" placeholder="Your Name" required>
-                    <input type="email" name="email" placeholder="Your Email" required>
-                    <input type="text" name="subject" placeholder="Subject" required>
-                    <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
-                    
-                    <button type="submit" class="btn-primary">
-                        <i class="fas fa-paper-plane"></i> Send Message
-                    </button>
-                </form>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Footer -->
+    <!-- ========== Footer ========== -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <a href="#" class="logo">Vishva</a>
-                    <p>Building the web, one component at a time.</p>
-                </div>
-
-                <div class="footer-links">
-                    <a href="#home">Home</a>
-                    <a href="#projects">Projects</a>
-                    <a href="#skills">Skills</a>
-                    <a href="#about">About</a>
-                    <a href="#contact">Contact</a>
-                </div>
-                <div class="footer-social">
-                    <a href="https://github.com/Vishva-1725" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/vishva-s-3b209b291/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://www.instagram.com/vishva._.1725/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="mailto:vishvasaravanakumar2002@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p class="name">&copy; <span id="current-year"></span> Vishva. All rights reserved.</p>
-                <p>Made with <i class="fas fa-heart"></i> and <i class="fas fa-code"></i></p>
-            </div>
+        <div class="container footer-inner">
+            <p>&copy; <span id="current-year"></span> Vishva S. Built with HTML, CSS and JavaScript.</p>
+            <ul class="footer-social" aria-label="Social links">
+                <li><a href="https://github.com/Vishva-1725" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+                <li><a href="https://www.linkedin.com/in/vishva-s-3b209b291/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+                <li><a href="mailto:vishvasaravanakumar2002@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
+            </ul>
+            <a href="#home" class="back-to-top">Back to top <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
         </div>
     </footer>
 
-    <!-- Link to JavaScript File -->
-    <script src="script.js"></script>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js" defer></script>
 </body>
 </html>
